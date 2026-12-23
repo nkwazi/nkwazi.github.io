@@ -14,5 +14,5 @@ const id = randomBytes(32).toString('base64url');
 const now = Date.now();
 const sql = `INSERT INTO users VALUES ('${id}', '${name.replace(/'/g, "''")}', 1, ${now});
 INSERT INTO invites VALUES ('${hash}', '${id}', ${now + 48 * 3600_000});`;
-execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', local ? '--local' : '--remote', '--command', sql], { stdio: ['ignore', 'ignore', 'inherit'] });
+execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', local ? '--local' : '--remote', '--yes', '--command', sql], { stdio: ['ignore', 'ignore', 'inherit'] });
 console.log(`Open this within 48 hours to create your passkey:\n${local ? 'http://localhost:8787' : 'https://tools.nkwazi.io'}/invite#${token}`);

@@ -34,5 +34,11 @@ This repository is public. Never commit data, keys or invite links.
 
 ## Deploy
 
-`npm run deploy` publishes the Worker and applies migrations. `npm run first-admin -- "Your name"` prints a
-one-time link that creates the first admin's passkey. If every admin loses their passkeys, run it again.
+    npm install
+    npx wrangler login
+    npm run deploy
+    npm run first-admin -- "Your name"
+
+`npm run deploy` creates the database the first time, publishes the Worker at tools.nkwazi.io and applies migrations.
+`npm run first-admin` prints a one-time link that creates the first admin's passkey. If every admin loses their
+passkeys, run it again. For later changes, only `npm run deploy` is needed.
